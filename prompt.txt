@@ -1,0 +1,325 @@
+Preciso desenvolver o KYRIUSBPO - um sistema financeiro completo com as seguintes funcionalidades:
+
+## 🎯 VISÃO GERAL DO SISTEMA
+KYRIUSBPO é um sistema de gestão financeira com controle de contas a pagar/receber, 
+cadastros diversos, gestão de contratos, controle de estoque opcional e sistema de 
+permissões de usuário.
+
+## 👥 SISTEMA DE PERMISSÕES
+- **Usuário Master**: Acesso total ao sistema, incluindo seções de cobrança e gestão de usuários
+- **Usuário Padrão**: Acesso às funcionalidades operacionais, sem acesso a dados sensíveis
+
+---
+
+## 📊 MÓDULOS E FUNCIONALIDADES
+
+### 1. CADASTRO DE FORNECEDORES (CRUD Completo)
+**Campos obrigatórios:**
+- Nome (texto)
+- CPF/CNPJ (validação de formato)
+- Telefone (formatação automática)
+- Endereço (Rua, Número, Complemento, Bairro, Cidade, Estado, CEP)
+
+**Funcionalidades:**
+- Criar, Listar, Editar, Excluir
+- Validação de CPF/CNPJ único
+- Busca e filtros por nome, CPF/CNPJ
+- Paginação na listagem
+
+---
+
+### 2. CADASTRO DE CLIENTES (CRUD Completo)
+**Campos obrigatórios:**
+- Nome (texto)
+- CPF/CNPJ (validação de formato)
+- Telefone (formatação automática)
+- Endereço (Rua, Número, Complemento, Bairro, Cidade, Estado, CEP)
+
+**Funcionalidades:**
+- Criar, Listar, Editar, Excluir
+- Validação de CPF/CNPJ único
+- Busca e filtros por nome, CPF/CNPJ
+- Paginação na listagem
+
+---
+
+### 3. CADASTRO DE CATEGORIAS (CRUD Completo)
+**Campos obrigatórios:**
+- Nome da categoria (texto)
+- Cor da categoria (seletor de cor/color picker)
+- Índice de ordenação (número inteiro para ordenar categorias em relatórios)
+
+**Funcionalidades:**
+- Criar, Listar, Editar, Excluir
+- Drag-and-drop para reordenar índices (opcional)
+- Preview visual da cor selecionada
+- Validação de nome único
+
+---
+
+### 4. CADASTRO DE CENTRO DE CUSTOS (CRUD Completo)
+**Campos obrigatórios:**
+- Nome do centro de custo (texto)
+- Índice de ordenação (número inteiro para ordenar em relatórios)
+
+**Funcionalidades:**
+- Criar, Listar, Editar, Excluir
+- Drag-and-drop para reordenar índices (opcional)
+- Validação de nome único
+
+---
+
+### 5. CADASTRO DE EMPRESAS (CRUD Completo)
+**Campos obrigatórios:**
+- Nome da empresa (texto)
+- CPF/CNPJ (validação de formato)
+- Telefone (formatação automática)
+- Endereço (Rua, Número, Complemento, Bairro, Cidade, Estado, CEP)
+
+**Seção "Dados de Cobrança" (VISÍVEL APENAS PARA USUÁRIO MASTER):**
+- Forma de pagamento
+- Banco/PIX/Boleto
+- Valor da mensalidade
+- Data de vencimento
+- Status do pagamento
+
+**Funcionalidades:**
+- Criar, Listar, Editar, Excluir
+- Controle de acesso: dados de cobrança só aparecem para usuário master
+- Validação de CNPJ único
+
+---
+
+### 6. CADASTRO DE USUÁRIOS (CRUD Completo)
+**Campos obrigatórios:**
+- Nome (texto)
+- Email (validação de formato)
+- CPF (validação de formato)
+- Telefone (formatação automática)
+- Tipo de usuário (Master / Padrão)
+- Senha (criptografada)
+
+**Seção completa (VISÍVEL APENAS PARA USUÁRIO MASTER):**
+- Todo o CRUD de usuários só deve ser acessível por usuário master
+
+**Funcionalidades:**
+- Criar, Listar, Editar, Excluir (apenas master)
+- Sistema de autenticação e login
+- Criptografia de senha
+- Validação de email único
+
+---
+
+### 7. CADASTRO DE CÂMBIO (Automático via API)
+**Funcionalidades:**
+- Integrar com API de câmbio (ex: AwesomeAPI, Banco Central)
+- Buscar cotações diárias automaticamente (moedas: USD, EUR, etc)
+- Salvar histórico de cotações no banco de dados
+- Usar valores de câmbio em relatórios e cálculos
+- CRUD manual para ajustes (se necessário)
+
+**Campos no banco:**
+- Data
+- Moeda (USD, EUR, etc)
+- Valor de compra
+- Valor de venda
+- Timestamp da atualização
+
+---
+
+### 8. GESTÃO DE CONTRATOS (CRUD Completo)
+**Campos obrigatórios:**
+- Nome do contrato (texto)
+- Anexo do documento (upload PDF/DOC)
+- Data de início (date)
+- Data de fim (date)
+- Área de texto para resumo manual
+
+**Funcionalidade Premium (SE CLIENTE PAGAR):**
+- Resumo automático dos principais pontos do contrato gerado por IA
+- Analisar documento anexado e extrair cláusulas importantes
+- Alertas de vencimento de contrato
+
+**Funcionalidades:**
+- Criar, Listar, Editar, Excluir
+- Upload e visualização de documentos
+- Filtros por data de vencimento
+- Alertas de contratos próximos ao vencimento
+
+---
+
+### 9. CONTAS A PAGAR (CRUD Completo)
+**Campos obrigatórios:**
+- ID (auto-incremento)
+- Data de vencimento (date)
+- Fornecedor (dropdown com lista de fornecedores cadastrados)
+- Valor (decimal/moeda)
+- Número da NF (texto)
+- Descrição (texto longo)
+- Centro de custo (dropdown com centros de custo cadastrados)
+- Categoria (dropdown com categorias cadastradas)
+- Desconto (decimal/moeda)
+- Juros (decimal/moeda)
+- Valor líquido (calculado automaticamente: Valor - Desconto + Juros)
+- Anexo do documento (upload de arquivo)
+- Data do pagamento (date - null se não pago)
+- Status (Pendente/Pago)
+
+**Funcionalidades:**
+- Criar, Listar, Editar, Excluir
+- Cálculo automático do valor líquido
+- Filtros por data, fornecedor, categoria, centro de custo, status
+- Marcação de conta como paga (define data de pagamento)
+- Upload e visualização de anexos
+- Conversão de moeda usando taxa de câmbio
+
+---
+
+### 10. CONTAS A RECEBER (CRUD Completo)
+**Campos obrigatórios:**
+- ID (auto-incremento)
+- Data de vencimento (date)
+- Cliente (dropdown com lista de clientes cadastrados)
+- Valor (decimal/moeda)
+- Número da NF (texto)
+- Descrição (texto longo)
+- Centro de custo (dropdown com centros de custo cadastrados)
+- Categoria (dropdown com categorias cadastradas)
+- Desconto (decimal/moeda)
+- Juros (decimal/moeda)
+- Valor líquido (calculado automaticamente: Valor - Desconto + Juros)
+- Anexo do documento (upload de arquivo)
+- Data do recebimento (date - null se não recebido)
+- Status (Pendente/Recebido)
+
+**Funcionalidades:**
+- Criar, Listar, Editar, Excluir
+- Cálculo automático do valor líquido
+- Filtros por data, cliente, categoria, centro de custo, status
+- Marcação de conta como recebida (define data de recebimento)
+- Upload e visualização de anexos
+- Conversão de moeda usando taxa de câmbio
+
+---
+
+### 11. CONTROLE DE ESTOQUE (MÓDULO OPCIONAL)
+**IMPORTANTE:** Este módulo deve ser ativado/desativado conforme necessidade do cliente
+
+**Funcionalidades:**
+
+**A) CADASTRO DE PRODUTOS (CRUD)**
+- Nome do produto
+- Código/SKU
+- Descrição
+- Unidade de medida
+- Estoque mínimo
+- Estoque atual (calculado)
+- Preço de custo
+- Preço de venda
+
+**B) MOVIMENTAÇÃO DE ESTOQUE (CRUD)**
+
+**ENTRADA (Compra):**
+- Vinculada obrigatoriamente a uma Conta a Pagar
+- Produto (dropdown)
+- Quantidade
+- Data
+- Valor unitário
+- Valor total
+
+**SAÍDA (Venda):**
+- Vinculada obrigatoriamente a uma Conta a Receber
+- Produto (dropdown)
+- Quantidade
+- Data
+- Valor unitário
+- Valor total
+
+**C) LISTAGEM DE ESTOQUE**
+- Lista de produtos
+- Saldo atual de cada produto
+- Histórico de movimentações
+- Alertas de estoque baixo
+
+**Regras:**
+- Ao criar Conta a Pagar com estoque ativo: opção de dar entrada no estoque
+- Ao criar Conta a Receber com estoque ativo: opção de dar saída no estoque
+- Validação: não permitir saída maior que estoque disponível
+
+---
+
+### 12. DASHBOARD
+**Deixar área reservada e estruturada para personalização futura**
+
+Sugestões de widgets para implementação posterior:
+- Resumo financeiro (contas a pagar/receber do mês)
+- Gráficos de fluxo de caixa
+- Contas vencidas/a vencer
+- Indicadores por categoria
+- Indicadores por centro de custo
+
+---
+
+### 13. RELATÓRIOS
+**Deixar área reservada e estruturada para personalização futura**
+
+Sugestões de relatórios para implementação posterior:
+- Relatório de contas a pagar (filtros variados)
+- Relatório de contas a receber (filtros variados)
+- Fluxo de caixa
+- DRE (Demonstração do Resultado do Exercício)
+- Relatórios por categoria (usar índice de ordenação)
+- Relatórios por centro de custo (usar índice de ordenação)
+- Relatório de câmbio histórico
+- Relatório de estoque (se ativo)
+
+---
+
+## 🛠️ REQUISITOS TÉCNICOS
+
+### Stack Tecnológico (Sugestão - adaptar conforme necessário):
+**Backend:**
+- Node.js + Express / Python + Django/Flask / PHP + Laravel
+- Banco de dados: PostgreSQL / MySQL
+- Autenticação: JWT
+- API RESTful
+
+**Frontend:**
+- React / Vue.js / Angular
+- Design responsivo (mobile-friendly)
+- UI/UX moderna e intuitiva
+
+**Funcionalidades Gerais:**
+- Sistema de autenticação e autorização robusto
+- Validações de formulário (frontend e backend)
+- Tratamento de erros
+- Logs de atividades
+- Backup automático do banco
+- Documentação da API
+
+### Segurança:
+- Criptografia de senhas
+- Proteção contra SQL Injection
+- Proteção contra XSS
+- HTTPS obrigatório
+- Controle de sessão
+
+### Branding:
+- Nome do sistema: **KYRIUSBPO**
+- Logo e identidade visual a ser definida
+- Cores do tema: a definir
+- Título nas páginas: "KYRIUSBPO - Sistema de Gestão Financeira"
+
+---
+
+## 📝 NOTAS IMPORTANTES:
+
+1. **Permissões**: Implementar sistema robusto de controle de acesso (master vs padrão)
+2. **Validações**: Todos os campos devem ter validação no backend e frontend
+3. **UX/UI**: Interface limpa, intuitiva e responsiva
+4. **Performance**: Paginação em todas as listagens
+5. **Módulo Estoque**: Deve poder ser ativado/desativado facilmente
+6. **API Câmbio**: Implementar cron job para atualização diária
+7. **IA Contratos**: Funcionalidade premium, deve ser ativada por flag
+8. **Relatórios**: Permitir exportação em PDF/Excel
+9. **Branding**: Todas as interfaces devem exibir o nome "KYRIUSBPO"

@@ -1,0 +1,572 @@
+# ✅ CHECKLIST DE DESENVOLVIMENTO - KYRIUSBPO
+
+## 📋 FASE 1: PLANEJAMENTO E PREPARAÇÃO
+
+### 1.1 Definições Iniciais
+- [x] Definir stack tecnológico completa (Frontend/Backend)
+- [x] Definir arquitetura do sistema (MVC, Clean Architecture, etc)
+- [x] Definir padrões de código (ESLint, Prettier, etc)
+- [ ] Definir estratégia de versionamento (Git Flow, Trunk Based, etc)
+- [ ] Criar repositório Git do projeto
+- [x] Definir paleta de cores e identidade visual do KYRIUSBPO
+- [x] Criar logo do KYRIUSBPO (se ainda não existe)
+
+### 1.2 Documentação
+- [x] Criar README.md do projeto
+- [x] Documentar convenções de código
+- [ ] Criar diagrama de casos de uso
+- [ ] Criar fluxogramas principais do sistema
+- [ ] Documentar requisitos funcionais e não-funcionais
+
+---
+
+## 🔧 FASE 2: CONFIGURAÇÃO DO AMBIENTE
+
+### 2.1 Ambiente de Desenvolvimento
+- [ ] Instalar Node.js (ou Python/PHP conforme stack escolhida)
+- [ ] Instalar gerenciador de pacotes (npm/yarn/pip/composer)
+- [ ] Configurar IDE/Editor (VS Code, WebStorm, etc)
+- [ ] Instalar extensões necessárias na IDE
+
+### 2.2 Banco de Dados PostgreSQL
+- [ ] **Instalar PostgreSQL no ambiente de desenvolvimento**
+- [ ] **Criar banco de dados "kyriusbpo"**
+- [ ] **Configurar usuário e senha do PostgreSQL**
+- [ ] **Testar conexão com o banco de dados**
+- [ ] Instalar ferramenta de administração (pgAdmin, DBeaver, etc)
+- [ ] Configurar backup automático do PostgreSQL
+
+### 2.3 Estrutura do Projeto
+- [ ] Criar estrutura de pastas do backend
+- [ ] Criar estrutura de pastas do frontend
+- [ ] Configurar arquivo de variáveis de ambiente (.env)
+- [ ] Configurar conexão com PostgreSQL no projeto
+- [ ] Instalar ORM/Query Builder (Sequelize, TypeORM, Prisma, etc)
+
+---
+
+## 🗄️ FASE 3: MODELAGEM DO BANCO DE DADOS
+
+### 3.1 Criar Diagrama ER (Entidade-Relacionamento)
+- [ ] Modelar todas as tabelas do sistema
+- [ ] Definir relacionamentos entre tabelas
+- [ ] Definir chaves primárias e estrangeiras
+- [ ] Definir índices para otimização
+
+### 3.2 Criar Migrations/Scripts SQL
+- [ ] Migration: Tabela de Usuários
+- [ ] Migration: Tabela de Empresas
+- [ ] Migration: Tabela de Fornecedores
+- [ ] Migration: Tabela de Clientes
+- [ ] Migration: Tabela de Categorias
+- [ ] Migration: Tabela de Centros de Custo
+- [ ] Migration: Tabela de Câmbio
+- [ ] Migration: Tabela de Contratos
+- [ ] Migration: Tabela de Contas a Pagar
+- [ ] Migration: Tabela de Contas a Receber
+- [ ] Migration: Tabela de Produtos (se estoque ativo)
+- [ ] Migration: Tabela de Movimentações de Estoque (se estoque ativo)
+- [ ] Migration: Tabelas auxiliares (logs, permissões, etc)
+
+### 3.3 Executar Migrations
+- [ ] Rodar todas as migrations no PostgreSQL
+- [ ] Verificar criação correta de todas as tabelas
+- [ ] Criar seeds/dados iniciais para testes
+
+---
+
+## 🔐 FASE 4: SISTEMA DE AUTENTICAÇÃO
+
+### 4.1 Backend - Autenticação
+- [ ] Implementar hash de senha (bcrypt)
+- [ ] Criar endpoint de registro de usuário
+- [ ] Criar endpoint de login
+- [ ] Implementar geração de JWT
+- [ ] Criar middleware de autenticação
+- [ ] Criar middleware de autorização (master vs padrão)
+- [ ] Implementar refresh token (opcional)
+- [ ] Criar endpoint de logout
+- [ ] Criar endpoint de recuperação de senha
+
+### 4.2 Frontend - Autenticação
+- [ ] Criar tela de login
+- [ ] Criar tela de registro (se aplicável)
+- [ ] Implementar armazenamento de token (localStorage/cookies)
+- [ ] Criar lógica de redirecionamento após login
+- [ ] Implementar proteção de rotas privadas
+- [ ] Criar lógica de logout
+- [ ] Criar tela de recuperação de senha
+
+---
+
+## 📊 FASE 5: MÓDULOS DE CADASTRO (BACKEND)
+
+### 5.1 API - Fornecedores
+- [ ] Criar model de Fornecedores
+- [ ] Criar controller de Fornecedores
+- [ ] Endpoint POST /fornecedores (criar)
+- [ ] Endpoint GET /fornecedores (listar com paginação)
+- [ ] Endpoint GET /fornecedores/:id (buscar por ID)
+- [ ] Endpoint PUT /fornecedores/:id (atualizar)
+- [ ] Endpoint DELETE /fornecedores/:id (deletar)
+- [ ] Implementar validações (CPF/CNPJ, campos obrigatórios)
+- [ ] Implementar busca e filtros
+
+### 5.2 API - Clientes
+- [ ] Criar model de Clientes
+- [ ] Criar controller de Clientes
+- [ ] Endpoint POST /clientes (criar)
+- [ ] Endpoint GET /clientes (listar com paginação)
+- [ ] Endpoint GET /clientes/:id (buscar por ID)
+- [ ] Endpoint PUT /clientes/:id (atualizar)
+- [ ] Endpoint DELETE /clientes/:id (deletar)
+- [ ] Implementar validações (CPF/CNPJ, campos obrigatórios)
+- [ ] Implementar busca e filtros
+
+### 5.3 API - Categorias
+- [ ] Criar model de Categorias
+- [ ] Criar controller de Categorias
+- [ ] Endpoint POST /categorias (criar)
+- [ ] Endpoint GET /categorias (listar ordenado por índice)
+- [ ] Endpoint GET /categorias/:id (buscar por ID)
+- [ ] Endpoint PUT /categorias/:id (atualizar)
+- [ ] Endpoint DELETE /categorias/:id (deletar)
+- [ ] Endpoint PATCH /categorias/reordenar (atualizar índices)
+- [ ] Implementar validações
+
+### 5.4 API - Centros de Custo
+- [ ] Criar model de Centros de Custo
+- [ ] Criar controller de Centros de Custo
+- [ ] Endpoint POST /centros-custo (criar)
+- [ ] Endpoint GET /centros-custo (listar ordenado por índice)
+- [ ] Endpoint GET /centros-custo/:id (buscar por ID)
+- [ ] Endpoint PUT /centros-custo/:id (atualizar)
+- [ ] Endpoint DELETE /centros-custo/:id (deletar)
+- [ ] Endpoint PATCH /centros-custo/reordenar (atualizar índices)
+- [ ] Implementar validações
+
+### 5.5 API - Empresas
+- [ ] Criar model de Empresas
+- [ ] Criar controller de Empresas
+- [ ] Endpoint POST /empresas (criar)
+- [ ] Endpoint GET /empresas (listar - filtrar dados de cobrança por permissão)
+- [ ] Endpoint GET /empresas/:id (buscar por ID)
+- [ ] Endpoint PUT /empresas/:id (atualizar)
+- [ ] Endpoint DELETE /empresas/:id (deletar)
+- [ ] Implementar controle de acesso para dados de cobrança
+- [ ] Implementar validações
+
+### 5.6 API - Usuários
+- [ ] Criar model de Usuários
+- [ ] Criar controller de Usuários
+- [ ] Endpoint POST /usuarios (criar - apenas master)
+- [ ] Endpoint GET /usuarios (listar - apenas master)
+- [ ] Endpoint GET /usuarios/:id (buscar por ID - apenas master)
+- [ ] Endpoint PUT /usuarios/:id (atualizar - apenas master)
+- [ ] Endpoint DELETE /usuarios/:id (deletar - apenas master)
+- [ ] Implementar controle de acesso master
+- [ ] Implementar validações
+
+---
+
+## 📊 FASE 6: MÓDULOS DE CADASTRO (FRONTEND)
+
+### 6.1 Layout Base
+- [ ] Criar componente de Header com logo KYRIUSBPO
+- [ ] Criar componente de Sidebar/Menu lateral
+- [ ] Criar componente de Footer
+- [ ] Implementar menu de navegação
+- [ ] Criar layout responsivo
+
+### 6.2 Telas - Fornecedores
+- [ ] Criar listagem de fornecedores (com paginação)
+- [ ] Criar formulário de cadastro de fornecedor
+- [ ] Criar formulário de edição de fornecedor
+- [ ] Implementar validações no frontend
+- [ ] Implementar busca e filtros
+- [ ] Implementar confirmação de exclusão
+- [ ] Implementar feedback de sucesso/erro
+
+### 6.3 Telas - Clientes
+- [ ] Criar listagem de clientes (com paginação)
+- [ ] Criar formulário de cadastro de cliente
+- [ ] Criar formulário de edição de cliente
+- [ ] Implementar validações no frontend
+- [ ] Implementar busca e filtros
+- [ ] Implementar confirmação de exclusão
+- [ ] Implementar feedback de sucesso/erro
+
+### 6.4 Telas - Categorias
+- [ ] Criar listagem de categorias
+- [ ] Criar formulário de cadastro de categoria
+- [ ] Criar formulário de edição de categoria
+- [ ] Implementar color picker para seleção de cor
+- [ ] Implementar drag-and-drop para reordenação (opcional)
+- [ ] Implementar confirmação de exclusão
+- [ ] Implementar feedback de sucesso/erro
+
+### 6.5 Telas - Centros de Custo
+- [ ] Criar listagem de centros de custo
+- [ ] Criar formulário de cadastro de centro de custo
+- [ ] Criar formulário de edição de centro de custo
+- [ ] Implementar drag-and-drop para reordenação (opcional)
+- [ ] Implementar confirmação de exclusão
+- [ ] Implementar feedback de sucesso/erro
+
+### 6.6 Telas - Empresas
+- [ ] Criar listagem de empresas
+- [ ] Criar formulário de cadastro de empresa
+- [ ] Criar formulário de edição de empresa
+- [ ] Implementar exibição condicional de dados de cobrança (apenas master)
+- [ ] Implementar validações no frontend
+- [ ] Implementar confirmação de exclusão
+- [ ] Implementar feedback de sucesso/erro
+
+### 6.7 Telas - Usuários
+- [ ] Criar listagem de usuários (apenas master)
+- [ ] Criar formulário de cadastro de usuário (apenas master)
+- [ ] Criar formulário de edição de usuário (apenas master)
+- [ ] Implementar seleção de tipo de usuário
+- [ ] Implementar validações no frontend
+- [ ] Implementar confirmação de exclusão
+- [ ] Implementar feedback de sucesso/erro
+
+---
+
+## 💱 FASE 7: MÓDULO DE CÂMBIO
+
+### 7.1 Backend - Câmbio
+- [ ] Criar model de Câmbio
+- [ ] Criar controller de Câmbio
+- [ ] Integrar API de câmbio (AwesomeAPI ou Banco Central)
+- [ ] Criar serviço de atualização automática
+- [ ] Configurar cron job para atualização diária
+- [ ] Endpoint POST /cambio (criar/atualizar manual)
+- [ ] Endpoint GET /cambio (listar histórico)
+- [ ] Endpoint GET /cambio/atual (obter cotação atual)
+- [ ] Implementar cache de cotações
+- [ ] Criar logs de atualização
+
+### 7.2 Frontend - Câmbio
+- [ ] Criar tela de visualização de câmbio
+- [ ] Criar gráfico de histórico de cotações
+- [ ] Implementar filtros por moeda e período
+- [ ] Criar botão para atualização manual
+- [ ] Exibir data da última atualização
+
+---
+
+## 📄 FASE 8: MÓDULO DE CONTRATOS
+
+### 8.1 Backend - Contratos
+- [ ] Criar model de Contratos
+- [ ] Criar controller de Contratos
+- [ ] Implementar upload de arquivos
+- [ ] Endpoint POST /contratos (criar)
+- [ ] Endpoint GET /contratos (listar com filtros)
+- [ ] Endpoint GET /contratos/:id (buscar por ID)
+- [ ] Endpoint PUT /contratos/:id (atualizar)
+- [ ] Endpoint DELETE /contratos/:id (deletar)
+- [ ] Implementar sistema de alertas de vencimento
+- [ ] Implementar funcionalidade IA (se premium ativo)
+
+### 8.2 Frontend - Contratos
+- [ ] Criar listagem de contratos
+- [ ] Criar formulário de cadastro de contrato
+- [ ] Criar formulário de edição de contrato
+- [ ] Implementar upload de documentos
+- [ ] Implementar visualização de documentos
+- [ ] Criar filtros por data de vencimento
+- [ ] Exibir alertas de contratos vencendo
+- [ ] Implementar área de resumo por IA (se premium)
+
+---
+
+## 💰 FASE 9: CONTAS A PAGAR
+
+### 9.1 Backend - Contas a Pagar
+- [ ] Criar model de Contas a Pagar
+- [ ] Criar controller de Contas a Pagar
+- [ ] Endpoint POST /contas-pagar (criar)
+- [ ] Endpoint GET /contas-pagar (listar com filtros e paginação)
+- [ ] Endpoint GET /contas-pagar/:id (buscar por ID)
+- [ ] Endpoint PUT /contas-pagar/:id (atualizar)
+- [ ] Endpoint DELETE /contas-pagar/:id (deletar)
+- [ ] Endpoint PATCH /contas-pagar/:id/pagar (marcar como pago)
+- [ ] Implementar cálculo automático de valor líquido
+- [ ] Implementar upload de anexos
+- [ ] Implementar conversão de moeda com câmbio
+
+### 9.2 Frontend - Contas a Pagar
+- [ ] Criar listagem de contas a pagar
+- [ ] Criar formulário de cadastro
+- [ ] Criar formulário de edição
+- [ ] Implementar dropdowns (fornecedores, categorias, centros de custo)
+- [ ] Implementar cálculo automático de valor líquido
+- [ ] Implementar upload de anexos
+- [ ] Criar filtros avançados (data, status, fornecedor, etc)
+- [ ] Implementar botão "Marcar como Pago"
+- [ ] Criar indicadores visuais (vencido, a vencer, pago)
+- [ ] Implementar exportação para Excel/PDF
+
+---
+
+## 💵 FASE 10: CONTAS A RECEBER
+
+### 10.1 Backend - Contas a Receber
+- [ ] Criar model de Contas a Receber
+- [ ] Criar controller de Contas a Receber
+- [ ] Endpoint POST /contas-receber (criar)
+- [ ] Endpoint GET /contas-receber (listar com filtros e paginação)
+- [ ] Endpoint GET /contas-receber/:id (buscar por ID)
+- [ ] Endpoint PUT /contas-receber/:id (atualizar)
+- [ ] Endpoint DELETE /contas-receber/:id (deletar)
+- [ ] Endpoint PATCH /contas-receber/:id/receber (marcar como recebido)
+- [ ] Implementar cálculo automático de valor líquido
+- [ ] Implementar upload de anexos
+- [ ] Implementar conversão de moeda com câmbio
+
+### 10.2 Frontend - Contas a Receber
+- [ ] Criar listagem de contas a receber
+- [ ] Criar formulário de cadastro
+- [ ] Criar formulário de edição
+- [ ] Implementar dropdowns (clientes, categorias, centros de custo)
+- [ ] Implementar cálculo automático de valor líquido
+- [ ] Implementar upload de anexos
+- [ ] Criar filtros avançados (data, status, cliente, etc)
+- [ ] Implementar botão "Marcar como Recebido"
+- [ ] Criar indicadores visuais (vencido, a vencer, recebido)
+- [ ] Implementar exportação para Excel/PDF
+
+---
+
+## 📦 FASE 11: MÓDULO DE ESTOQUE (OPCIONAL)
+
+### 11.1 Backend - Estoque
+- [ ] Criar flag de ativação do módulo de estoque
+- [ ] Criar model de Produtos
+- [ ] Criar model de Movimentações de Estoque
+- [ ] Criar controller de Produtos
+- [ ] Criar controller de Movimentações
+- [ ] Endpoint POST /produtos (criar)
+- [ ] Endpoint GET /produtos (listar)
+- [ ] Endpoint PUT /produtos/:id (atualizar)
+- [ ] Endpoint DELETE /produtos/:id (deletar)
+- [ ] Endpoint POST /estoque/entrada (dar entrada - vinculado a conta a pagar)
+- [ ] Endpoint POST /estoque/saida (dar saída - vinculado a conta a receber)
+- [ ] Endpoint GET /estoque (listar saldo atual)
+- [ ] Endpoint GET /estoque/movimentacoes (histórico)
+- [ ] Implementar validações (estoque não pode ficar negativo)
+- [ ] Implementar alertas de estoque baixo
+
+### 11.2 Frontend - Estoque
+- [ ] Criar tela de ativação/desativação do módulo
+- [ ] Criar listagem de produtos
+- [ ] Criar formulário de cadastro de produto
+- [ ] Criar formulário de edição de produto
+- [ ] Adicionar opção de entrada de estoque em Contas a Pagar
+- [ ] Adicionar opção de saída de estoque em Contas a Receber
+- [ ] Criar tela de visualização de estoque atual
+- [ ] Criar tela de histórico de movimentações
+- [ ] Implementar alertas de estoque baixo
+- [ ] Implementar filtros e buscas
+
+---
+
+## 📈 FASE 12: DASHBOARD
+
+### 12.1 Backend - Dashboard
+- [ ] Criar endpoint para resumo financeiro
+- [ ] Criar endpoint para contas vencidas
+- [ ] Criar endpoint para contas a vencer
+- [ ] Criar endpoint para fluxo de caixa
+- [ ] Criar endpoint para indicadores por categoria
+- [ ] Criar endpoint para indicadores por centro de custo
+- [ ] Otimizar queries para performance
+
+### 12.2 Frontend - Dashboard
+- [ ] Criar estrutura base do dashboard
+- [ ] Criar card de resumo financeiro do mês
+- [ ] Criar card de contas vencidas
+- [ ] Criar card de contas a vencer (próximos 7 dias)
+- [ ] Criar gráfico de fluxo de caixa
+- [ ] Criar gráfico de despesas por categoria
+- [ ] Criar gráfico de despesas por centro de custo
+- [ ] Implementar filtros por período
+- [ ] Tornar dashboard responsivo
+
+---
+
+## 📊 FASE 13: RELATÓRIOS
+
+### 13.1 Backend - Relatórios
+- [ ] Criar endpoint para relatório de contas a pagar
+- [ ] Criar endpoint para relatório de contas a receber
+- [ ] Criar endpoint para relatório de fluxo de caixa
+- [ ] Criar endpoint para relatório de DRE
+- [ ] Criar endpoint para relatório por categoria
+- [ ] Criar endpoint para relatório por centro de custo
+- [ ] Criar endpoint para relatório de câmbio
+- [ ] Criar endpoint para relatório de estoque (se ativo)
+- [ ] Implementar exportação em PDF
+- [ ] Implementar exportação em Excel
+
+### 13.2 Frontend - Relatórios
+- [ ] Criar tela de relatórios de contas a pagar
+- [ ] Criar tela de relatórios de contas a receber
+- [ ] Criar tela de fluxo de caixa
+- [ ] Criar tela de DRE
+- [ ] Criar tela de relatórios por categoria
+- [ ] Criar tela de relatórios por centro de custo
+- [ ] Criar tela de histórico de câmbio
+- [ ] Criar tela de relatórios de estoque (se ativo)
+- [ ] Implementar filtros avançados em todos os relatórios
+- [ ] Implementar botões de exportação (PDF/Excel)
+- [ ] Criar visualizações gráficas
+
+---
+
+## 🧪 FASE 14: TESTES
+
+### 14.1 Testes Backend
+- [ ] Configurar ambiente de testes
+- [ ] Criar testes unitários para autenticação
+- [ ] Criar testes unitários para models
+- [ ] Criar testes unitários para controllers
+- [ ] Criar testes de integração para APIs
+- [ ] Criar testes para permissões de usuário
+- [ ] Criar testes para cálculos (valor líquido, estoque, etc)
+- [ ] Atingir cobertura mínima de 70%
+
+### 14.2 Testes Frontend
+- [ ] Configurar ambiente de testes
+- [ ] Criar testes para componentes principais
+- [ ] Criar testes para formulários e validações
+- [ ] Criar testes de integração
+- [ ] Testar responsividade em diferentes dispositivos
+- [ ] Testar em diferentes navegadores
+
+### 14.3 Testes Manuais
+- [ ] Testar todos os CRUDs
+- [ ] Testar sistema de permissões
+- [ ] Testar uploads de arquivos
+- [ ] Testar cálculos automáticos
+- [ ] Testar integração de câmbio
+- [ ] Testar módulo de estoque (se ativo)
+- [ ] Testar geração de relatórios
+- [ ] Testar exportações
+
+---
+
+## 🔒 FASE 15: SEGURANÇA E OTIMIZAÇÃO
+
+### 15.1 Segurança
+- [ ] Implementar rate limiting
+- [ ] Implementar proteção contra SQL Injection
+- [ ] Implementar proteção contra XSS
+- [ ] Implementar proteção contra CSRF
+- [ ] Configurar CORS adequadamente
+- [ ] Implementar logs de segurança
+- [ ] Configurar HTTPS
+- [ ] Implementar sanitização de inputs
+- [ ] Realizar auditoria de segurança
+
+### 15.2 Otimização
+- [ ] Otimizar queries SQL complexas
+- [ ] Implementar índices no PostgreSQL
+- [ ] Implementar cache (Redis opcional)
+- [ ] Otimizar tamanho de imagens/uploads
+- [ ] Implementar lazy loading no frontend
+- [ ] Minificar assets (CSS/JS)
+- [ ] Implementar compressão gzip
+- [ ] Otimizar bundle do frontend
+
+---
+
+## 📚 FASE 16: DOCUMENTAÇÃO
+
+### 16.1 Documentação Técnica
+- [ ] Documentar todas as APIs (Swagger/Postman)
+- [ ] Documentar estrutura do banco de dados
+- [ ] Documentar arquitetura do sistema
+- [ ] Documentar processo de deploy
+- [ ] Criar guia de instalação local
+- [ ] Documentar variáveis de ambiente
+- [ ] Criar troubleshooting guide
+
+### 16.2 Documentação do Usuário
+- [ ] Criar manual do usuário master
+- [ ] Criar manual do usuário padrão
+- [ ] Criar vídeos tutoriais (opcional)
+- [ ] Criar FAQ
+- [ ] Criar guia de primeiros passos
+
+---
+
+## 🚀 FASE 17: DEPLOY E PRODUÇÃO
+
+### 17.1 Preparação para Deploy
+- [ ] Escolher serviço de hospedagem (AWS, DigitalOcean, Heroku, etc)
+- [ ] Configurar servidor de produção
+- [ ] Instalar PostgreSQL no servidor de produção
+- [ ] Configurar backup automático do PostgreSQL em produção
+- [ ] Configurar variáveis de ambiente de produção
+- [ ] Configurar domínio e SSL
+- [ ] Configurar CI/CD (GitHub Actions, GitLab CI, etc)
+
+### 17.2 Deploy
+- [ ] Fazer deploy do backend
+- [ ] Fazer deploy do frontend
+- [ ] Rodar migrations no banco de produção
+- [ ] Testar todas as funcionalidades em produção
+- [ ] Configurar monitoramento de erros (Sentry, etc)
+- [ ] Configurar monitoramento de performance
+- [ ] Configurar alertas de downtime
+
+### 17.3 Pós-Deploy
+- [ ] Criar primeiro usuário master
+- [ ] Cadastrar dados iniciais necessários
+- [ ] Realizar testes finais
+- [ ] Treinar usuários finais
+- [ ] Estabelecer processo de suporte
+- [ ] Planejar manutenções futuras
+
+---
+
+## 🎉 FASE 18: LANÇAMENTO
+
+- [ ] Anunciar lançamento do KYRIUSBPO
+- [ ] Migrar dados do sistema antigo (se aplicável)
+- [ ] Monitorar primeiros dias de uso
+- [ ] Coletar feedback dos usuários
+- [ ] Corrigir bugs críticos rapidamente
+- [ ] Planejar próximas features
+- [ ] Comemorar! 🎊
+
+---
+
+## 📝 NOTAS IMPORTANTES
+
+**PostgreSQL:**
+- Versão recomendada: PostgreSQL 14 ou superior
+- Instalar localmente para desenvolvimento
+- Configurar conexão no arquivo .env do projeto
+- Utilizar migrations para versionamento do banco
+- Criar backups regulares em produção
+
+**Dicas:**
+- Não pule etapas, siga a ordem do checklist
+- Faça commits frequentes no Git
+- Teste cada funcionalidade antes de passar para a próxima
+- Mantenha a documentação atualizada
+- Peça revisão de código sempre que possível
+
+**Prioridades:**
+1. Autenticação e segurança são prioridade máxima
+2. CRUDs básicos antes de funcionalidades avançadas
+3. Backend estável antes de focar no frontend
+4. Testes são essenciais, não opcionais
+
+---
+
+Boa sorte no desenvolvimento do **KYRIUSBPO**! 🚀
